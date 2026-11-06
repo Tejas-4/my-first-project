@@ -1,4 +1,6 @@
 # my-first-project
-<br>
-my first learing website  as a coder. this is just a demo
+
+my first learing website  as a coder
+.<br>
+this is just a demo
 
