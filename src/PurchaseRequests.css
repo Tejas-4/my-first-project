@@ -1,0 +1,187 @@
+
+.requests-page {
+  padding: 30px;
+  color: var(--text-primary, #172342);
+}
+
+.requests-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.requests-tag {
+  color: #667eea;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.requests-header h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.requests-header p,
+.requests-section-heading p {
+  color: #8992a8;
+  font-size: 13px;
+}
+
+.requests-header button,
+.requests-empty button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 19px;
+  background: #5969e8;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.requests-header button:hover,
+.requests-empty button:hover {
+  background: #4353ce;
+  transform: translateY(-2px);
+}
+
+.requests-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.request-stat,
+.requests-table-card {
+  background: var(--card-bg, white);
+  border: 1px solid var(--border-color, #edf0f6);
+  border-radius: 15px;
+  padding: 21px;
+}
+
+.request-stat span {
+  display: block;
+  color: #8992a8;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.request-stat strong {
+  font-size: 27px;
+}
+
+.requests-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.requests-section-heading h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.requests-section-heading > span {
+  background: #f0f2ff;
+  color: #5969e8;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.requests-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.requests-table th {
+  background: #f7f8fc;
+  color: #77819a;
+  text-align: left;
+  font-size: 12px;
+  padding: 15px 12px;
+  white-space: nowrap;
+}
+
+.requests-table td {
+  padding: 17px 12px;
+  border-bottom: 1px solid var(--border-color, #edf0f6);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.requests-status,
+.request-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.request-status.pending {
+  background: #fff4dc;
+  color: #b77a12;
+}
+
+.request-status.approved {
+  background: #e3f8ed;
+  color: #198754;
+}
+
+.request-status.rejected {
+  background: #ffe8e8;
+  color: #d14343;
+}
+
+.requests-empty {
+  text-align: center;
+  padding: 55px 15px;
+}
+
+.requests-empty > span {
+  font-size: 38px;
+}
+
+.requests-empty h3 {
+  margin: 13px 0 8px;
+}
+
+.requests-empty p {
+  color: #8992a8;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .requests-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .requests-page {
+    padding: 18px;
+  }
+
+  .requests-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .requests-stats {
+    gap: 10px;
+  }
+}

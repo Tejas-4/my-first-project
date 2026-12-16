@@ -1,0 +1,509 @@
+
+/* =========================================
+   IPMS — ENTERPRISE SAAS DESIGN SYSTEM
+========================================= */
+
+.app {
+  --page-bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f8f9fc;
+  --surface-hover: #f1f4fa;
+
+  --text: #182338;
+  --text-secondary: #526078;
+  --muted: #8994a8;
+
+  --border: #e5e9f1;
+  --primary: #526fe4;
+  --primary-hover: #405bd0;
+
+  --success: #16845f;
+  --warning: #b7791f;
+  --danger: #d34f5f;
+
+  --shadow-sm: 0 2px 8px rgba(25, 42, 75, 0.04);
+  --shadow-md: 0 8px 24px rgba(25, 42, 75, 0.07);
+  --shadow-lg: 0 18px 45px rgba(25, 42, 75, 0.12);
+
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* APPLICATION SHELL */
+
+.app .main {
+  min-width: 0;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+.app .sidebar {
+  background: #111c31;
+  box-shadow: 5px 0 24px rgba(18, 31, 54, 0.08);
+}
+
+.app .brand {
+  font-family: "Manrope", sans-serif;
+  letter-spacing: -0.6px;
+}
+
+.app .nav-item {
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app .nav-item.active {
+  background: #344f9f;
+  box-shadow: none;
+}
+
+.app .nav-item:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.app .topbar {
+  margin-bottom: 30px;
+}
+
+.app .topbar input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.app .topbar input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(82, 111, 228, 0.12);
+}
+
+/* DASHBOARD */
+
+.app .stat-card,
+.app .activity-card,
+.app .quick-actions {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: none;
+}
+
+.app .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.app .quick-actions {
+  padding: 24px;
+}
+
+.app .action {
+  border-radius: 11px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app .action:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* SHARED PAGE LAYOUT */
+
+.app :is(
+  .requests-page,
+  .approval-page,
+  .vendor-page,
+  .po-page,
+  .reports-page,
+  .settings-page
+) {
+  color: var(--text);
+  animation: pageEnter 0.35s ease both;
+}
+
+.app :is(
+  .requests-header,
+  .approval-header,
+  .vendor-header,
+  .po-header,
+  .reports-heading,
+  .settings-header
+) {
+  margin-bottom: 28px;
+}
+
+.app :is(
+  .requests-header h1,
+  .approval-header h1,
+  .vendor-header h1,
+  .po-header h1,
+  .reports-heading h1,
+  .settings-header h1
+) {
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.app :is(
+  .requests-header p,
+  .approval-header p,
+  .vendor-header p,
+  .po-header p,
+  .reports-heading p,
+  .settings-header p
+) {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* SHARED CARDS */
+
+.app :is(
+  .request-stat,
+  .requests-table-card,
+  .approval-stat,
+  .approval-list-card,
+  .vendor-stat-card,
+  .vendor-table-section,
+  .po-stat-card,
+  .po-create-card,
+  .po-table-card,
+  .report-kpi,
+  .report-panel,
+  .settings-sidebar,
+  .settings-content
+) {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* SHARED INPUTS */
+
+.app :is(input, select, textarea) {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.app :is(
+  .vendor-controls input,
+  .vendor-controls select,
+  .vendor-modal input,
+  .vendor-modal select,
+  .approval-remark-field textarea,
+  .po-field select,
+  .settings-field input,
+  .currency-input input,
+  .form-group input,
+  .form-group textarea
+) {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.app :is(input, select, textarea):focus {
+  border-color: var(--primary);
+}
+
+/* SHARED TABLES */
+
+.app table {
+  color: var(--text);
+}
+
+.app :is(
+  .requests-table th,
+  .vendor-table th,
+  .po-table th,
+  .vendor-report-table th
+) {
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+}
+
+.app :is(
+  .requests-table td,
+  .vendor-table td,
+  .po-table td,
+  .vendor-report-table td
+) {
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.app :is(
+  .requests-table tbody tr:hover,
+  .vendor-table tbody tr:hover,
+  .po-table tbody tr:hover,
+  .vendor-report-table tbody tr:hover
+) {
+  background: var(--surface-hover);
+}
+
+/* SHARED BUTTON FEEDBACK */
+
+.app button {
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.app button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+/* MODALS */
+
+.app :is(.request-form, .vendor-modal) {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ANIMATIONS */
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+.app.theme-dark {
+  --page-bg: #0d1422;
+  --surface: #151f30;
+  --surface-soft: #1b283b;
+  --surface-hover: #202f45;
+
+  --text: #edf2fa;
+  --text-secondary: #c0cada;
+  --muted: #91a0b7;
+
+  --border: #2a3950;
+  --primary: #8298ff;
+  --primary-hover: #9aabff;
+
+  --success: #55c99a;
+  --warning: #f0bd65;
+  --danger: #f07b87;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.32);
+
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+.app.theme-dark .main {
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+.app.theme-dark .sidebar {
+  background: #090f1b;
+}
+
+.app.theme-dark .nav-item.active {
+  background: #293d78;
+  color: #ffffff;
+}
+
+.app.theme-dark .nav-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.app.theme-dark .topbar input {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.app.theme-dark .topbar input::placeholder {
+  color: var(--muted);
+}
+
+.app.theme-dark :is(
+  .stat-card,
+  .activity-card,
+  .quick-actions,
+  .request-stat,
+  .requests-table-card,
+  .approval-stat,
+  .approval-list-card,
+  .vendor-stat-card,
+  .vendor-table-section,
+  .po-stat-card,
+  .po-create-card,
+  .po-table-card,
+  .report-kpi,
+  .report-panel,
+  .settings-sidebar,
+  .settings-content
+) {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.app.theme-dark :is(
+  h1, h2, h3, h4, p, strong, label,
+  .stat-top h2,
+  .stat-top p,
+  .quick-actions h3,
+  .activity-heading h3,
+  .activity-text p
+) {
+  color: var(--text);
+}
+
+.app.theme-dark :is(
+  .requests-header p,
+  .approval-header p,
+  .vendor-header p,
+  .po-header p,
+  .reports-heading p,
+  .settings-header p,
+  .request-stat span
+) {
+  color: var(--muted);
+}
+
+.app.theme-dark :is(
+  input, select, textarea,
+  .vendor-controls input,
+  .vendor-controls select,
+  .vendor-modal input,
+  .vendor-modal select,
+  .approval-remark-field textarea,
+  .po-field select,
+  .settings-field input,
+  .currency-input input,
+  .form-group input,
+  .form-group textarea
+) {
+  background: var(--surface-soft);
+  color: var(--text);
+  border-color: var(--border);
+  color-scheme: dark;
+}
+
+.app.theme-dark :is(
+  .requests-table th,
+  .vendor-table th,
+  .po-table th,
+  .vendor-report-table th
+) {
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.app.theme-dark :is(
+  .requests-table td,
+  .vendor-table td,
+  .po-table td,
+  .vendor-report-table td
+) {
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.app.theme-dark :is(
+  .requests-table tbody tr:hover,
+  .vendor-table tbody tr:hover,
+  .po-table tbody tr:hover,
+  .vendor-report-table tbody tr:hover
+) {
+  background: var(--surface-hover);
+}
+
+.app.theme-dark :is(.request-form, .vendor-modal) {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* RESPONSIVE FOUNDATION */
+
+@media (max-width: 900px) {
+  .app .main {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app .main {
+    padding: 16px;
+  }
+
+  .app :is(
+    .requests-page,
+    .approval-page,
+    .vendor-page,
+    .po-page,
+    .reports-page,
+    .settings-page
+  ) {
+    padding: 0;
+  }
+
+  .app :is(
+    .requests-header,
+    .approval-header,
+    .vendor-header,
+    .po-header,
+    .reports-heading,
+    .settings-header
+  ) {
+    gap: 14px;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app *,
+  .app *::before,
+  .app *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

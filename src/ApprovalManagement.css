@@ -1,0 +1,294 @@
+
+.approval-page {
+  padding: 30px;
+  color: #1e293b;
+}
+
+.approval-header {
+  margin-bottom: 25px;
+}
+
+.approval-tag {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.approval-header h1 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.approval-header p,
+.approval-section-heading p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.approval-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.approval-stat,
+.approval-list-card {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.approval-stat span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.approval-stat strong {
+  font-size: 25px;
+}
+
+.pending-number {
+  color: #d97706;
+}
+
+.approved-number {
+  color: #16a34a;
+}
+
+.rejected-number {
+  color: #dc2626;
+}
+
+.approval-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.approval-section-heading h2 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.approval-count {
+  background: #fff7ed;
+  color: #c2410c;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.approval-request-list {
+  display: grid;
+  gap: 16px;
+}
+
+.approval-request {
+  border: 1px solid #e8edf4;
+  border-radius: 11px;
+  padding: 20px;
+}
+
+.approval-request-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.approval-request-id {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.approval-request-top h3 {
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+.approval-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.approval-status.pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.approval-status.approved {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.approval-status.rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.approval-details {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid #edf0f4;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.approval-details span {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.approval-details strong {
+  font-size: 13px;
+}
+
+.approval-reason,
+.approval-previous-remark {
+  margin-top: 16px;
+}
+
+.approval-reason strong,
+.approval-previous-remark strong,
+.approval-remark-field label {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.approval-reason p,
+.approval-previous-remark p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.approval-previous-remark {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.approval-previous-remark small {
+  display: block;
+  color: #94a3b8;
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.approval-actions {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f4;
+}
+
+.approval-remark-field textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.approval-remark-field textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.approval-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.approval-buttons button {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reject-btn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.approve-btn {
+  background: #16a34a;
+  color: white;
+}
+
+.approve-btn:hover {
+  background: #15803d;
+}
+
+.reject-btn:hover {
+  background: #fee2e2;
+}
+
+.approval-empty {
+  text-align: center;
+  padding: 35px 15px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.approval-empty span {
+  font-size: 30px;
+}
+
+.approval-empty h3 {
+  margin: 10px 0 6px;
+  font-size: 16px;
+}
+
+.approval-empty p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .approval-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .approval-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .approval-page {
+    padding: 18px;
+  }
+
+  .approval-request {
+    padding: 14px;
+  }
+
+  .approval-details {
+    gap: 15px 8px;
+  }
+
+  .approval-buttons {
+    flex-wrap: wrap;
+  }
+}
