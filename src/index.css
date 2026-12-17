@@ -47,3 +47,13 @@ textarea:focus-visible {
   background: #dce6ff;
   color: #18336e;
 }
+
+
+/* Global responsive safeguards */
+html,body,#root{width:100%;max-width:100%;min-width:320px}
+body{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+input,select,textarea,button{max-width:100%}
+@media(max-width:760px){
+ html{scroll-padding-top:12px}
+}
