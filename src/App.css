@@ -3195,3 +3195,81 @@ button {
   transform: scale(0.82);
   transform-origin: center;
 }
+
+
+/* =========================================
+   RESPONSIVE APP SHELL — TABLET & MOBILE
+========================================= */
+.mobile-menu-button,.mobile-nav-backdrop{display:none}
+@media (max-width: 1100px) {
+  .sidebar{width:220px;padding:25px 13px}
+  .sidebar.sidebar-collapsed{width:82px}
+  .main{padding:25px 24px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboard-content{grid-template-columns:minmax(0,1fr)}
+  .dashboard-lower-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 760px) {
+  .app{display:block;min-height:100vh;width:100%;overflow-x:hidden}
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;width:min(290px,84vw);height:100dvh;
+    min-height:0;transform:translateX(-105%);transition:transform .25s ease;
+    z-index:1002;overflow-y:auto;box-shadow:18px 0 55px rgba(12,24,48,.25);
+  }
+  .sidebar.sidebar-mobile-open{transform:translateX(0)}
+  .sidebar.sidebar-collapsed{width:min(290px,84vw)}
+  .sidebar.sidebar-collapsed .brand-text,.sidebar.sidebar-collapsed .nav-text,
+  .sidebar.sidebar-collapsed .sidebar-label{display:block}
+  .sidebar.sidebar-collapsed .nav-item{justify-content:flex-start}
+  .sidebar.sidebar-collapsed .sidebar-bottom{display:flex}
+  .sidebar-toggle{display:none}
+  .mobile-nav-backdrop{
+    display:block;position:fixed;inset:0;width:100%;height:100%;padding:0;
+    border:0;background:rgba(9,18,36,.48);z-index:1001;backdrop-filter:blur(2px)
+  }
+  .main{width:100%;min-width:0;padding:15px 16px 28px;overflow-x:clip}
+  .mobile-menu-button{
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+    width:42px;height:42px;margin:0 0 14px;padding:10px;border:1px solid var(--border,#e2e8f0);
+    border-radius:12px;background:var(--surface-solid,#fff);box-shadow:var(--soft-shadow);
+    cursor:pointer
+  }
+  .mobile-menu-button span{display:block;width:19px;height:2px;border-radius:2px;background:var(--text,#24324a)}
+  .topbar{gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:25px}
+  .topbar-breadcrumb{font-size:12px}
+  .profile{gap:8px;max-width:100%;flex-wrap:wrap}
+  .profile-details{display:none}
+  .profile-divider{display:none}
+  .demo-user-switcher{max-width:145px;min-width:0;font-size:11px}
+  .dashboard-heading{gap:14px;align-items:flex-start;flex-direction:column;margin-bottom:22px}
+  .dashboard-heading h1{font-size:27px}
+  .dashboard-heading p{font-size:13px}
+  .primary-action-button{max-width:100%;white-space:normal}
+  .dashboard-summary{min-height:0;padding:22px}
+  .summary-decoration{display:none}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stat-card{min-width:0;padding:15px}
+  .stat-card-value h2{font-size:27px}
+  .dashboard-lower-grid,.dashboard-content{grid-template-columns:minmax(0,1fr);gap:15px}
+  .action-grid{grid-template-columns:minmax(0,1fr)}
+  .request-overlay{padding:12px;align-items:flex-start;overflow-y:auto}
+  .request-form{width:100%;max-width:100%;max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+@media (max-width: 480px) {
+  .main{padding:12px 11px 24px}
+  .topbar{margin-bottom:20px}
+  .profile{margin-left:auto}
+  .notification-panel{position:fixed;top:70px;left:10px;right:10px;width:auto;max-width:none}
+  .dashboard-heading h1{font-size:24px}
+  .dashboard-summary{padding:18px}
+  .summary-copy h2{font-size:21px}
+  .stats-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stat-card{padding:14px}
+  .stat-bottom{gap:8px}
+  .section-heading{gap:10px;align-items:flex-start}
+  .section-heading h2{font-size:16px}
+  .action{padding:13px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar{transition:none}
+}
