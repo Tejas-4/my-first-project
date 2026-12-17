@@ -292,3 +292,22 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* Responsive approval workflow */
+.approval-page{min-width:0}
+@media(max-width:760px){
+ .approval-page{padding:18px 14px}
+ .approval-header{align-items:flex-start;flex-direction:column;gap:12px}
+ .approval-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .approval-request{padding:15px}
+ .approval-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .approval-actions,.approval-buttons{flex-wrap:wrap}
+ .approval-buttons button{flex:1 1 120px}
+}
+@media(max-width:480px){
+ .approval-page{padding:14px 10px}
+ .approval-stats{grid-template-columns:minmax(0,1fr)}
+ .approval-details{grid-template-columns:minmax(0,1fr)}
+ .approval-request-top{align-items:flex-start;flex-direction:column}
+}
