@@ -273,3 +273,28 @@
     background: #1f2937;
   }
 }
+
+
+/* Responsive settings workspace */
+.settings-page{min-width:0}
+@media(max-width:760px){
+ .settings-page{padding:18px 14px}
+ .settings-layout{grid-template-columns:minmax(0,1fr)}
+ .settings-user-card,.settings-sidebar-note{display:none}
+ .settings-nav{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:0 0 10px}
+ .settings-nav-item{flex:0 0 auto;width:auto;white-space:nowrap}
+ .settings-content{min-width:0;padding:18px}
+ .settings-form-grid,.role-options{grid-template-columns:minmax(0,1fr)}
+ .settings-field.full{grid-column:auto}
+ .theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .settings-page{padding:14px 10px}
+ .settings-header{align-items:flex-start}
+ .settings-header h1{font-size:24px}
+ .settings-content{padding:14px}
+ .theme-options{grid-template-columns:minmax(0,1fr)}
+ .settings-footer{align-items:stretch;flex-direction:column}
+ .settings-footer button{justify-content:center}
+ .preference-row{align-items:flex-start}
+}
