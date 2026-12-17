@@ -786,19 +786,20 @@ function App() {
         setMobileOpen={setMobileNavOpen}
       />
 
+      <button
+        type="button"
+        className="mobile-menu-button"
+        aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileNavOpen}
+        aria-controls="ipms-primary-navigation"
+        onClick={() => setMobileNavOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
       <main className="main">
-        <button
-          type="button"
-          className="mobile-menu-button"
-          aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileNavOpen}
-          aria-controls="ipms-primary-navigation"
-          onClick={() => setMobileNavOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
         {activePage === "Purchase Requests" ? (
           <PurchaseRequests
             requests={requests}
