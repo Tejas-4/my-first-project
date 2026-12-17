@@ -169,6 +169,8 @@ function Sidebar({
   collapsed,
   setCollapsed,
   role,
+  mobileOpen,
+  setMobileOpen,
 }) {
   const menu = [
     ["⌂", "Dashboard"],
@@ -187,11 +189,18 @@ function Sidebar({
   );
 
   return (
-    <aside
-      className={`sidebar ${
-        collapsed ? "sidebar-collapsed" : ""
-      }`}
-    >
+    <>
+      {mobileOpen && (
+        <button
+          type="button"
+          className="mobile-nav-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+      <aside
+        className={`sidebar ${collapsed ? "sidebar-collapsed" : ""} ${mobileOpen ? "sidebar-mobile-open" : ""}`}
+      >
       <div className="brand">
         <span className="brand-icon">🛒</span>
 
@@ -226,6 +235,7 @@ function Sidebar({
             key={label}
             onClick={() => {
               setActivePage(label);
+              setMobileOpen(false);
 
               if (collapsed) {
                 setCollapsed(false);
@@ -255,7 +265,8 @@ function Sidebar({
           </div>
         </div>
       )}
-    </aside>
+      </aside>
+    </>
   );
 }
 
@@ -428,6 +439,7 @@ function LaptopIllustration() {
 
 function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const [purchaseOrders, setPurchaseOrders] = useState([]);
   const [vendors, setVendors] = useState(initialVendors);
@@ -768,9 +780,22 @@ function App() {
         collapsed={sidebarCollapsed}
         setCollapsed={setSidebarCollapsed}
         role={currentRole}
+        mobileOpen={mobileNavOpen}
+        setMobileOpen={setMobileNavOpen}
       />
 
       <main className="main">
+        <button
+          type="button"
+          className="mobile-menu-button"
+          aria-label="Open navigation menu"
+          aria-expanded={mobileNavOpen}
+          onClick={() => setMobileNavOpen(true)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         {activePage === "Purchase Requests" ? (
           <PurchaseRequests
             requests={requests}
