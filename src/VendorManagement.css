@@ -740,3 +740,31 @@
     gap: 20px;
   }
 }
+
+
+/* Responsive vendor directory and comparison */
+.vendor-page{min-width:0}
+@media(max-width:900px){
+ .vendor-page{padding:22px 16px}
+ .vendor-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vendor-header,.vendor-table-heading,.comparison-header{align-items:flex-start;flex-direction:column}
+ .vendor-toolbar{flex-wrap:wrap}
+ .vendor-search{flex:1 1 220px;min-width:0}
+ .vendor-filter{max-width:100%}
+ .vendor-table-wrapper{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .vendor-table,.comparison-table{min-width:720px}
+ .vendor-modal-overlay{padding:12px;overflow-y:auto}
+ .vendor-modal{width:min(100%,650px);max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+@media(max-width:520px){
+ .vendor-page{padding:15px 10px}
+ .vendor-stats{grid-template-columns:minmax(0,1fr)}
+ .vendor-header h1{font-size:24px}
+ .vendor-primary-btn,.vendor-compare-btn{width:100%;justify-content:center}
+ .vendor-selection{flex-wrap:wrap}
+ .vendor-form-grid{grid-template-columns:minmax(0,1fr)}
+ .vendor-field-full{grid-column:auto}
+ .vendor-actions{flex-wrap:wrap}
+ .vendor-actions button{flex:1 1 120px}
+ .vendor-modal{padding:17px}
+}
