@@ -509,6 +509,7 @@ function App() {
     setShowNotifications(false);
     setOpenVendorComparison(false);
     setSidebarCollapsed(false);
+    setMobileNavOpen(false);
   }
 
   function handleUsersChange(updatedUsers) {
