@@ -199,6 +199,7 @@ function Sidebar({
         />
       )}
       <aside
+        id="ipms-primary-navigation"
         className={`sidebar ${collapsed ? "sidebar-collapsed" : ""} ${mobileOpen ? "sidebar-mobile-open" : ""}`}
       >
       <div className="brand">
@@ -785,18 +786,20 @@ function App() {
         setMobileOpen={setMobileNavOpen}
       />
 
+      <button
+        type="button"
+        className="mobile-menu-button"
+        aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileNavOpen}
+        aria-controls="ipms-primary-navigation"
+        onClick={() => setMobileNavOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
       <main className="main">
-        <button
-          type="button"
-          className="mobile-menu-button"
-          aria-label="Open navigation menu"
-          aria-expanded={mobileNavOpen}
-          onClick={() => setMobileNavOpen(true)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
         {activePage === "Purchase Requests" ? (
           <PurchaseRequests
             requests={requests}
