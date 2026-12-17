@@ -597,3 +597,26 @@
     gap: 20px;
   }
 }
+
+
+/* Responsive analytics dashboard */
+.reports-page{min-width:0}
+@media(max-width:900px){
+ .reports-page{padding:22px 16px}
+ .reports-header{align-items:flex-start;flex-direction:column}
+ .reports-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reports-main-grid{grid-template-columns:minmax(0,1fr)}
+ .reports-tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+ .reports-tabs button{flex:0 0 auto}
+ .reports-table-wrapper{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .reports-table{min-width:680px}
+}
+@media(max-width:520px){
+ .reports-page{padding:15px 10px}
+ .reports-header h1{font-size:24px}
+ .reports-kpi-grid{grid-template-columns:minmax(0,1fr)}
+ .reports-panel{padding:15px}
+ .reports-chart{gap:5px}
+ .reports-chart-label{font-size:9px}
+ .reports-period{width:100%}
+}
